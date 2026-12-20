@@ -605,9 +605,11 @@
     audio: ['mp3', 'm4a', 'aac', 'wav', 'ogg', 'oga', 'flac', 'opus'],
     file: ['pdf', 'zip', 'epub', 'txt', 'csv', 'docx', 'xlsx', 'pptx', 'json', 'srt', 'vtt'],
   };
+  const PAGE_EXT = ['html', 'htm', 'php', 'asp', 'aspx', 'jsp', 'cgi', 'shtml', 'xhtml'];
   function kindOfExt(ext) {
+    if (!ext || PAGE_EXT.includes(ext)) return '';
     for (const [k, list] of Object.entries(EXT_KIND)) if (list.includes(ext)) return k;
-    return '';
+    return 'file'; // any other file type: try to download it as it is
   }
   function looksLikeLink(s) {
     const t = s.trim();
@@ -876,5 +878,21 @@
       navigator.serviceWorker.register('sw.js').catch(() => { /* offline support is optional */ });
     }
   }
+  /* ---------- official copy check ---------- */
+  // OpenSaver is © Vijay Gupta. If this page is served from any other address, tell visitors where the real one is.
+  const OFFICIAL = 'https://vijaygupta36.github.io/opensaver/';
+  function copyGuard() {
+    const okHosts = ['vijaygupta36.github.io', 'localhost', '127.0.0.1'];
+    if (okHosts.includes(location.hostname) && (location.hostname !== 'vijaygupta36.github.io' || location.pathname.startsWith('/opensaver'))) return;
+    const bar = h('div', { class: 'copy-warning', role: 'alert' },
+      h('strong', { text: 'This is not the official OpenSaver. ' }),
+      'The real, free and safe OpenSaver by Vijay Gupta is at ',
+      h('a', { href: OFFICIAL, text: 'vijaygupta36.github.io/opensaver' }), '.');
+    document.body.prepend(bar);
+  }
+
+  // Small helpers shared with tools.js (the all-in-one file tools).
+  window.OpenSaverKit = { h, toast, saveBlob, fmtBytes, fileName, isTouch };
+  copyGuard();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

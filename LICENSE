@@ -1,0 +1,10 @@
+Copyright (c) 2026 Vijay Gupta. All rights reserved.
+
+OpenSaver (its code, design, text, name and icons) belongs to Vijay Gupta.
+You may use the website at https://vijaygupta36.github.io/opensaver/ for free.
+You may not copy, change, republish or sell OpenSaver, or any part of it, without written permission.
+To ask for permission, write to vijgup36@gmail.com.
+
+Third-party parts keep their own licences:
+- vendor/lame.min.js: lamejs 1.2.1, LGPL-3.0 (https://github.com/zhuker/lamejs)
+- Transformers.js (Apache-2.0) and Whisper models (MIT) are loaded at run time and are not part of this repository.

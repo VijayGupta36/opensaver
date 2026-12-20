@@ -1,11 +1,15 @@
 /* OpenSaver service worker: keeps the app working offline.
    Only this site's own files are cached. Searches and downloads always go to the network. */
-const CACHE = 'opensaver-v1';
+const CACHE = 'opensaver-v2';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './tools.js',
+  './mp3-worker.js',
+  './transcribe-worker.js',
+  './vendor/lame.min.js',
   './manifest.webmanifest',
   './icons/favicon.svg',
   './icons/icon-192.png',

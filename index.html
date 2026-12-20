@@ -3,10 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https:; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https: blob:; font-src 'self'; frame-src blob:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self' blob:">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>OpenSaver: paste a link, download it free</title>
-  <meta name="description" content="Paste a link and download free-to-use photos, videos and sounds. For YouTube, Instagram and Pinterest it shows their own free save button. No ads, no sign-up, free forever.">
+  <title>OpenSaver: free downloader, Video to MP3 and video to text</title>
+  <meta name="description" content="Free all-in-one tool by Vijay Gupta. Paste a link to download free photos, videos and sounds, turn any video into MP3, and get the text of any video in Hindi, English or any language. No ads, no sign-up.">
+  <meta name="keywords" content="OpenSaver, free downloader, video to mp3, video to text, transcript, hindi transcription, free photos, free sound effects, creative commons, Vijay Gupta">
+  <meta name="author" content="Vijay Gupta">
+  <link rel="canonical" href="https://vijaygupta36.github.io/opensaver/">
   <meta name="theme-color" content="#0b1f1a" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6f8f7" media="(prefers-color-scheme: light)">
   <link rel="manifest" href="manifest.webmanifest">
@@ -16,13 +19,30 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="OpenSaver">
-  <meta property="og:title" content="OpenSaver: paste a link, download it free">
-  <meta property="og:description" content="Free, no ads, no sign-up. Download free-to-use media the right way.">
+  <meta property="og:title" content="OpenSaver: free downloader, Video to MP3 and video to text">
+  <meta property="og:description" content="Free, no ads, no sign-up. Download free media, turn videos into MP3 or text, in any language.">
   <meta property="og:image" content="https://vijaygupta36.github.io/opensaver/icons/og-image.png">
   <meta property="og:url" content="https://vijaygupta36.github.io/opensaver/">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "OpenSaver",
+    "url": "https://vijaygupta36.github.io/opensaver/",
+    "description": "Free all-in-one tool: download free-to-use photos, videos and sounds, convert video to MP3, and turn any video or audio into text in Hindi, English or any language.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (web browser, Android, iPhone)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "author": { "@type": "Person", "name": "Vijay Gupta", "url": "https://vijaygupta36.github.io/" },
+    "copyrightHolder": { "@type": "Person", "name": "Vijay Gupta" },
+    "copyrightYear": "2026"
+  }
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script src="tools.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -43,6 +63,11 @@
         </svg>
         <span class="brand-name">OpenSaver</span>
       </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#tools">Tools</a>
+        <a href="#explore">Free media</a>
+        <a href="#contact">Contact</a>
+      </nav>
       <button class="btn btn-ghost btn-sm" id="installBtn" type="button" hidden>Install app</button>
       <a class="btn btn-ghost btn-sm" id="installHelpBtn" href="#install">Get the app</a>
     </div>
@@ -52,7 +77,7 @@
     <section class="hero wrap">
       <p class="eyebrow">Free forever · No ads · No sign-up</p>
       <h1>Paste a link. <span class="accent">Download it the right way.</span></h1>
-      <p class="lead">Free photos, videos and sounds download straight away. For YouTube, Instagram and Pinterest, we show you their own free save button.</p>
+      <p class="lead">Free photos, videos and sounds download straight away. Turn any video into MP3 or text. For YouTube, Instagram and Pinterest, we show you their own free save button.</p>
 
       <form class="box" id="linkForm" autocomplete="off" novalidate>
         <label class="sr" for="linkInput">Paste a link, or type what you need</label>
@@ -64,10 +89,37 @@
         </div>
         <button class="btn btn-primary btn-go" id="goBtn" type="submit">Download</button>
       </form>
-      <p class="hint" id="boxHint">Works with links from Wikimedia Commons, NASA, Openverse and direct file links (.jpg, .mp4, .mp3, .pdf). Type words like <button class="linkish" type="button" data-q="rain sound">rain sound</button> or <button class="linkish" type="button" data-q="moon">moon</button> to find free media.</p>
+      <p class="hint" id="boxHint">Works with any direct file link (photo, video, MP3, PDF, ZIP and more) and with Wikimedia Commons, NASA and Openverse links. Type words like <button class="linkish" type="button" data-q="rain sound">rain sound</button> or <button class="linkish" type="button" data-q="moon">moon</button> to find free media.</p>
 
       <div class="status" id="status" role="status" aria-live="polite"></div>
       <div id="result"></div>
+
+      <div class="features" aria-label="What OpenSaver does">
+        <a class="feature" href="#explore"><span class="f-ico" aria-hidden="true">⬇</span><strong>Free downloads</strong><span>Photos, videos, sounds you may use</span></a>
+        <a class="feature" href="#tools"><span class="f-ico" aria-hidden="true">🎵</span><strong>Video to MP3</strong><span>Any video, high quality</span></a>
+        <a class="feature" href="#tools"><span class="f-ico" aria-hidden="true">📝</span><strong>Video to text</strong><span>Hindi, English, any language</span></a>
+        <a class="feature" href="#tools"><span class="f-ico" aria-hidden="true">📂</span><strong>Open any file</strong><span>Video, MP3, JPG, PDF, text</span></a>
+      </div>
+    </section>
+
+    <section class="wrap section" id="tools" aria-labelledby="toolsTitle">
+      <div class="section-head">
+        <h2 id="toolsTitle">All-in-one tools for your own files</h2>
+        <p class="muted">Video, MP3, photo, PDF or text: open it here. 🔒 Everything runs on your phone or computer. Your files are never uploaded.</p>
+      </div>
+      <label class="drop" id="dropZone" for="fileInput">
+        <input type="file" id="fileInput" class="sr">
+        <span class="drop-ico" aria-hidden="true">＋</span>
+        <strong>Choose a file</strong>
+        <span class="muted">or drop it here · video, audio, photo, PDF, text, anything</span>
+      </label>
+      <div class="quick-tools">
+        <button class="chip" type="button" data-tool="mp3" data-accept="video/*,audio/*">🎵 Video to MP3</button>
+        <button class="chip" type="button" data-tool="text" data-accept="video/*,audio/*">📝 Video to text</button>
+        <button class="chip" type="button" data-tool="image" data-accept="image/*">🖼 Photo to JPG / PNG / WebP</button>
+        <button class="chip" type="button" data-tool="pdf" data-accept="application/pdf,text/*,.txt,.srt,.csv,.md">📄 Open PDF or text</button>
+      </div>
+      <div id="toolPanel" class="tool-panel"></div>
     </section>
 
     <section class="wrap section" id="explore" aria-labelledby="exploreTitle">
@@ -98,8 +150,8 @@
     <section class="wrap section how" aria-labelledby="howTitle">
       <h2 id="howTitle">How it works</h2>
       <ol class="steps">
-        <li><strong>Paste a link</strong> or type a word.</li>
-        <li><strong>Free files</strong> (Creative Commons, public domain, NASA) download straight to your phone or computer, with the licence and a ready credit line.</li>
+        <li><strong>Paste a link</strong> or type a word. Free files (Creative Commons, public domain, NASA) download straight to your phone or computer, with the licence and a ready credit line.</li>
+        <li><strong>Choose your own file</strong> to turn a video into MP3, get its text in any language, or convert a photo. It all happens on your device.</li>
         <li><strong>YouTube, Instagram, Pinterest and other apps:</strong> we show their own free save or download button. We never take videos from them.</li>
       </ol>
     </section>
@@ -125,35 +177,70 @@
       </div>
     </section>
 
+    <section class="wrap section" id="about" aria-labelledby="aboutTitle">
+      <div class="card maker">
+        <div class="maker-badge" aria-hidden="true">VG</div>
+        <div class="maker-text">
+          <p class="eyebrow">Made by</p>
+          <h2 id="aboutTitle">Hi, I'm Vijay Gupta.</h2>
+          <p>I made OpenSaver free for everyone. Use it as much as you like: no ads, no sign-up, no limits from my side.</p>
+          <p>If OpenSaver helps you and you'd like to pay or support my work, or you need help with videos and AI, please contact me.</p>
+          <div class="dl-list">
+            <a class="btn btn-primary" href="#contact">Contact me</a>
+            <a class="btn btn-ghost" href="https://vijaygupta36.github.io/" target="_blank" rel="noopener">Visit my website ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap section" aria-labelledby="rulesTitle">
-      <h2 id="rulesTitle">Rules &amp; privacy</h2>
+      <h2 id="rulesTitle">Rules, safety &amp; privacy</h2>
       <details class="faq">
         <summary>Is it really free?</summary>
         <p>Yes. No ads, no sign-up, no payments, ever.</p>
       </details>
       <details class="faq">
-        <summary>Why can't it download YouTube, Instagram or Pinterest videos?</summary>
-        <p>Their rules don't allow other apps to take their videos, and the videos belong to the people who made them. So we show you each app's own free save or download button instead. It's safe for you and fair to creators.</p>
+        <summary>Is it safe? Can it give me a virus?</summary>
+        <p>OpenSaver has no ads, no trackers and no hidden downloads. It runs on a secure (https) GitHub page, and it only loads its own code plus one well-known open-source library for the speech tool. Your own files never leave your device. Files you download come straight from their source, so only open files from sources you trust.</p>
       </details>
       <details class="faq">
-        <summary>What can I do with the files?</summary>
+        <summary>Why can't it download YouTube, Instagram or Pinterest videos?</summary>
+        <p>Their rules don't allow other apps to take their videos, and the videos belong to the people who made them. So we show you each app's own free save or download button instead. It's safe for you and fair to creators. Use Video to MP3 and Video to text only on videos that are yours or that you have the right to use.</p>
+      </details>
+      <details class="faq">
+        <summary>What can I do with the free media?</summary>
         <p>Each file shows its licence in plain words. Most need a credit line: copy it with one tap and put it in your caption or description. "Non-commercial" files can't be used for business. Public-domain files are free for anything. Always check the source page if you are unsure.</p>
       </details>
       <details class="faq">
         <summary>What about my privacy?</summary>
-        <p>We don't track you, we don't use cookies and we don't keep your links. There are no accounts. Searches and downloads go straight from your device to Wikimedia Commons, NASA, Openverse or the site you pasted.</p>
+        <p>We don't track you, we don't use cookies and we don't keep your links or files. There are no accounts. Searches go straight from your device to Wikimedia Commons, NASA or Openverse. The speech tool downloads its free model once from Hugging Face, then works on your device.</p>
       </details>
       <details class="faq">
-        <summary>Who runs it?</summary>
-        <p>OpenSaver is an independent, free project. It is not part of, or approved by, YouTube, Instagram, Pinterest, Wikimedia, NASA or Openverse. NASA media is generally free to use, but NASA's name and logos must not be used to suggest it backs you.</p>
+        <summary>Who owns OpenSaver?</summary>
+        <p>OpenSaver is © 2026 Vijay Gupta. All rights reserved. Please don't copy or republish it; share the link instead. The only official address is vijaygupta36.github.io/opensaver. It is not part of, or approved by, YouTube, Instagram, Pinterest, Wikimedia, NASA or Openverse. NASA media is generally free to use, but NASA's name and logos must not be used to suggest it backs you.</p>
       </details>
+    </section>
+
+    <section class="wrap section" id="contact" aria-labelledby="contactTitle">
+      <h2 id="contactTitle">Contact</h2>
+      <p class="muted">Questions, ideas, a problem, or you'd like to pay or work with me? Write to me.</p>
+      <div class="contact-grid">
+        <a class="card contact-card" href="mailto:vijgup36@gmail.com?subject=OpenSaver"><span class="small">Email</span><strong>vijgup36@gmail.com</strong></a>
+        <a class="card contact-card" href="https://vijaygupta36.github.io/" target="_blank" rel="noopener"><span class="small">Website</span><strong>vijaygupta36.github.io</strong></a>
+        <a class="card contact-card" href="https://www.instagram.com/createplus_ai/" target="_blank" rel="noopener"><span class="small">Instagram</span><strong>@createplus_ai</strong></a>
+      </div>
+      <p class="small report">Found a problem? <a href="mailto:vijgup36@gmail.com?subject=OpenSaver%20problem">Tell me here</a>.</p>
     </section>
   </main>
 
   <footer class="foot">
     <div class="wrap foot-row">
-      <span>OpenSaver · free forever · no ads</span>
-      <span class="muted">Made by <a href="https://www.instagram.com/createplus_ai/" rel="noopener" target="_blank">Create Plus AI</a></span>
+      <span>© 2026 Vijay Gupta. All rights reserved. OpenSaver is free forever, with no ads.</span>
+      <span class="foot-links">
+        <a href="https://vijaygupta36.github.io/" target="_blank" rel="noopener">vijaygupta36.github.io</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.instagram.com/createplus_ai/" target="_blank" rel="noopener">Create Plus AI</a>
+      </span>
     </div>
   </footer>
 
