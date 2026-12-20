@@ -1,0 +1,23 @@
+{
+  "name": "OpenSaver: paste a link, download it free",
+  "short_name": "OpenSaver",
+  "description": "Paste a link and download free-to-use photos, videos and sounds. For YouTube, Instagram and Pinterest it shows their own free save button. No ads, no sign-up.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07130f",
+  "theme_color": "#0b1f1a",
+  "categories": ["utilities", "photo", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  }
+}

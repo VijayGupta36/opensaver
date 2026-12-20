@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https:; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>OpenSaver: paste a link, download it free</title>
+  <meta name="description" content="Paste a link and download free-to-use photos, videos and sounds. For YouTube, Instagram and Pinterest it shows their own free save button. No ads, no sign-up, free forever.">
+  <meta name="theme-color" content="#0b1f1a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8f7" media="(prefers-color-scheme: light)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="OpenSaver">
+  <meta property="og:title" content="OpenSaver: paste a link, download it free">
+  <meta property="og:description" content="Free, no ads, no sign-up. Download free-to-use media the right way.">
+  <meta property="og:image" content="https://vijaygupta36.github.io/opensaver/icons/og-image.png">
+  <meta property="og:url" content="https://vijaygupta36.github.io/opensaver/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./" aria-label="OpenSaver home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="bm" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2ee6a6"/>
+              <stop offset="1" stop-color="#0e9f6e"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 4 L54 12 V30 C54 44 44.5 54.5 32 60 C19.5 54.5 10 44 10 30 V12 Z" fill="url(#bm)"/>
+          <path d="M32 18 V38 M23.5 30 L32 38.5 L40.5 30" fill="none" stroke="#06251c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 45 H42" stroke="#06251c" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">OpenSaver</span>
+      </a>
+      <button class="btn btn-ghost btn-sm" id="installBtn" type="button" hidden>Install app</button>
+      <a class="btn btn-ghost btn-sm" id="installHelpBtn" href="#install">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <p class="eyebrow">Free forever · No ads · No sign-up</p>
+      <h1>Paste a link. <span class="accent">Download it the right way.</span></h1>
+      <p class="lead">Free photos, videos and sounds download straight away. For YouTube, Instagram and Pinterest, we show you their own free save button.</p>
+
+      <form class="box" id="linkForm" autocomplete="off" novalidate>
+        <label class="sr" for="linkInput">Paste a link, or type what you need</label>
+        <div class="box-row">
+          <svg class="box-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <input id="linkInput" name="q" type="text" inputmode="url" enterkeyhint="go" spellcheck="false" autocapitalize="off" placeholder="Paste a link here" aria-describedby="boxHint">
+          <button class="btn btn-quiet btn-sm" id="pasteBtn" type="button">Paste</button>
+          <button class="btn btn-quiet btn-sm" id="clearBtn" type="button" hidden aria-label="Clear">✕</button>
+        </div>
+        <button class="btn btn-primary btn-go" id="goBtn" type="submit">Download</button>
+      </form>
+      <p class="hint" id="boxHint">Works with links from Wikimedia Commons, NASA, Openverse and direct file links (.jpg, .mp4, .mp3, .pdf). Type words like <button class="linkish" type="button" data-q="rain sound">rain sound</button> or <button class="linkish" type="button" data-q="moon">moon</button> to find free media.</p>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div id="result"></div>
+    </section>
+
+    <section class="wrap section" id="explore" aria-labelledby="exploreTitle">
+      <div class="section-head">
+        <h2 id="exploreTitle">Free media you can download</h2>
+        <p class="muted">From Wikimedia Commons, NASA and Openverse. Every file shows its licence.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Media type">
+        <button class="tab" role="tab" type="button" data-type="photos" aria-selected="true">Photos</button>
+        <button class="tab" role="tab" type="button" data-type="videos" aria-selected="false">Videos</button>
+        <button class="tab" role="tab" type="button" data-type="audio" aria-selected="false">Music &amp; sounds</button>
+      </div>
+
+      <div class="chips" id="chips" aria-label="Ideas"></div>
+
+      <label class="switch">
+        <input type="checkbox" id="bizOnly">
+        <span class="switch-ui" aria-hidden="true"></span>
+        <span>Only show media that is OK for business use</span>
+      </label>
+
+      <div class="results-meta" id="resultsMeta" aria-live="polite"></div>
+      <div class="grid" id="grid"></div>
+      <div class="more"><button class="btn btn-ghost" id="moreBtn" type="button" hidden>Show more</button></div>
+    </section>
+
+    <section class="wrap section how" aria-labelledby="howTitle">
+      <h2 id="howTitle">How it works</h2>
+      <ol class="steps">
+        <li><strong>Paste a link</strong> or type a word.</li>
+        <li><strong>Free files</strong> (Creative Commons, public domain, NASA) download straight to your phone or computer, with the licence and a ready credit line.</li>
+        <li><strong>YouTube, Instagram, Pinterest and other apps:</strong> we show their own free save or download button. We never take videos from them.</li>
+      </ol>
+    </section>
+
+    <section class="wrap section" id="install" aria-labelledby="installTitle">
+      <h2 id="installTitle">Get the app (free)</h2>
+      <p class="muted">No app store needed. It installs from your browser in two taps and opens like an app.</p>
+      <div class="cards2">
+        <div class="card">
+          <h3>iPhone / iPad</h3>
+          <ol class="mini">
+            <li>Open this page in <strong>Safari</strong>.</li>
+            <li>Tap <strong>Share</strong> <span class="ico" aria-hidden="true">⬆︎</span>, then <strong>Add to Home Screen</strong>.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Android</h3>
+          <ol class="mini">
+            <li>Open this page in <strong>Chrome</strong>.</li>
+            <li>Tap <strong>Install app</strong>, or tap <strong>⋮</strong> then <strong>Add to Home screen</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="rulesTitle">
+      <h2 id="rulesTitle">Rules &amp; privacy</h2>
+      <details class="faq">
+        <summary>Is it really free?</summary>
+        <p>Yes. No ads, no sign-up, no payments, ever.</p>
+      </details>
+      <details class="faq">
+        <summary>Why can't it download YouTube, Instagram or Pinterest videos?</summary>
+        <p>Their rules don't allow other apps to take their videos, and the videos belong to the people who made them. So we show you each app's own free save or download button instead. It's safe for you and fair to creators.</p>
+      </details>
+      <details class="faq">
+        <summary>What can I do with the files?</summary>
+        <p>Each file shows its licence in plain words. Most need a credit line: copy it with one tap and put it in your caption or description. "Non-commercial" files can't be used for business. Public-domain files are free for anything. Always check the source page if you are unsure.</p>
+      </details>
+      <details class="faq">
+        <summary>What about my privacy?</summary>
+        <p>We don't track you, we don't use cookies and we don't keep your links. There are no accounts. Searches and downloads go straight from your device to Wikimedia Commons, NASA, Openverse or the site you pasted.</p>
+      </details>
+      <details class="faq">
+        <summary>Who runs it?</summary>
+        <p>OpenSaver is an independent, free project. It is not part of, or approved by, YouTube, Instagram, Pinterest, Wikimedia, NASA or Openverse. NASA media is generally free to use, but NASA's name and logos must not be used to suggest it backs you.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <span>OpenSaver · free forever · no ads</span>
+      <span class="muted">Made by <a href="https://www.instagram.com/createplus_ai/" rel="noopener" target="_blank">Create Plus AI</a></span>
+    </div>
+  </footer>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-inner">
+      <button class="btn btn-quiet sheet-close" id="sheetClose" type="button" aria-label="Close">✕</button>
+      <div id="sheetBody"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
